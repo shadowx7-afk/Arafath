@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Arafath">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<title>Arafath — SHAD0W.X7</title>
+<meta name="claude:search" content="A real-life RPG tracker on a black and red game screen. Add quests, complete them to earn XP, raise six attributes, level up and unlock story chapters.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--r:#e5213b;--w:#f2f2f2;--m:#8c8c8c;--l:#262626;--d:'Chakra Petch','Arial Narrow',sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#000;color:var(--w);font:16px/1.5 Barlow,system-ui,sans-serif}
+main{max-width:460px;margin:auto;padding:18px 16px 110px}
+h1,h2,h3,.big,button{font-family:var(--d)}
+h2{font-size:28px;margin:6px 0 14px}h3{margin:0;font-size:20px}
+.win{background:#0d0d0d;border:1px solid #222;border-radius:20px;padding:20px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.big{font-size:84px;line-height:.9;font-weight:700}.mut{color:var(--m);font-size:13px}
+.bar{height:6px;background:#1f1f1f;margin:12px 0 8px;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--w)}
+.q{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--l)}
+.q div{flex:1;min-width:0;overflow-wrap:anywhere}.q.done b{color:var(--m);text-decoration:line-through}
+button{min-height:44px;padding:0 16px;background:#161616;color:var(--w);border:1px solid #2c2c2c;border-radius:99px;font-size:15px;font-weight:600;cursor:pointer}
+button.p{width:100%;background:var(--w);border-color:var(--w);color:#000}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #fff}
+.tick{width:44px;padding:0;flex:none;font-size:22px}.done .tick{background:var(--w);border-color:var(--w);color:#000}
+input,select,textarea{width:100%;min-height:46px;background:#000;color:var(--w);border:1px solid #2c2c2c;border-radius:14px;padding:0 14px;font:16px Barlow,sans-serif;margin-bottom:8px}
+textarea{padding:10px 12px;height:90px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#000;border-top:1px solid var(--l);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{gap:6px;padding-left:10px;padding-right:10px;padding-top:8px}nav button{flex:1;border:0;background:#000;color:var(--m);margin-bottom:8px}nav button.on{color:var(--w);background:#1c1c1c;box-shadow:inset 0 -2px var(--r)}
+svg{width:100%;max-width:320px;display:block;margin:auto}
+#pop{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:24px;z-index:5}#pop[hidden]{display:none}
+#pop .win{width:100%;max-width:380px;background:#000;text-align:center}
+.av{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#1c1c1c;border:1px solid #333;display:flex;align-items:center;justify-content:center;font:700 24px var(--d);flex:none}
+.av.xl{width:112px;height:112px;font-size:44px;margin:0 auto 12px}
+.pf{text-align:center}.pill{display:inline-block;padding:3px 12px;margin:3px;border-radius:99px;background:#1b1b1b;font-size:13px;font-weight:600}
+.file{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid #2c2c2c;border-radius:99px;cursor:pointer}.file input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.file:focus-within{outline:2px solid #fff}
+.sheet{background:#000;padding:4px 18px}details{border-bottom:1px solid #222}details:last-child{border:0}summary{padding:16px 0;font:700 18px var(--d);cursor:pointer}label{display:block;color:var(--m);font-size:13px}label input,label textarea{margin-top:4px;color:var(--w)}
+.days{display:none;gap:4px;margin-bottom:10px}#f:has(option[value=weekly]:checked) .days{display:flex}.days label{flex:1;text-align:center;position:relative}.days input{position:absolute;opacity:0;width:1px;min-height:0;margin:0}.days span{display:block;padding:10px 0;border:1px solid #2c2c2c;border-radius:12px;cursor:pointer}.days input:checked+span{background:var(--w);color:#000}.days input:focus-visible+span{outline:2px solid #fff}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}.heat i{aspect-ratio:1;border-radius:3px;background:#1b1b1b}.heat .a{background:#555}.heat .b{background:#999}.heat .c{background:#fff}
+.cols{display:flex;align-items:flex-end;gap:4px;height:110px;margin-top:12px}.cols i{flex:1;background:var(--w);border-radius:4px 4px 0 0;min-height:2px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.tiles div{background:#0d0d0d;border:1px solid #222;border-radius:16px;padding:14px}.tiles b{display:block;font:700 30px var(--d)}.tick:disabled{opacity:.3}nav button{padding:0 2px}
+*{border-radius:0!important}
+.heat{grid-template-rows:repeat(7,13px);grid-auto-columns:13px;justify-content:center;gap:3px}.heat i{width:13px;height:13px}
+.tick{width:48px;height:52px;min-height:52px;border:0;position:relative;isolation:isolate;background:#8c8c8c;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.tick::before{content:"";position:absolute;inset:2px;background:#000;clip-path:inherit;z-index:-1}.tick::after{content:"✓";color:#555;font-size:22px}
+.done .tick{background:#fff;color:#000}.done .tick::before{display:none}.done .tick::after{content:none}.tick:focus-visible{background:var(--r)}
+.flash{animation:sweep .9s ease-out}.flash .tick{animation:lock .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes sweep{0%{background:linear-gradient(90deg,#fff 0,#444 30%,transparent 70%)}100%{background:transparent}}@keyframes lock{0%{transform:scale(.4) rotate(-120deg)}100%{transform:none}}
+@media (prefers-reduced-motion:reduce){.flash,.flash .tick{animation:none}.scan{display:none}}
+.tick{width:30px;height:34px;min-height:34px;margin:0 4px}.tick::after{font-size:15px}.done .tick{font-size:15px}
+.av{border-radius:50%!important}
+textarea.tale{height:260px;resize:vertical;line-height:1.7}
+</style></head><body>
+<main id="app"></main><nav id="nav"></nav>
+<div id="pop" hidden><div class="win"><h2 id="pt"></h2><p id="pb"></p><button class="p" id="pc">Continue</button></div></div>
+<script>
+const KEY="shadow_x7_v2",ATT=["Strength","Intelligence","Discipline","Vitality","Creativity","Charisma"];
+const DIF={Easy:10,Normal:20,Hard:40,Extreme:70,Legendary:120};
+const RANK=[[0,"E"],[5,"D"],[10,"C"],[20,"B"],[35,"A"],[50,"S"]];
+const line=()=>esc(S.quote||"Nobody is coming to save you. Get up anyway.");
+let S={name:"Player",q:[],xp:0,att:[0,0,0,0,0,0],log:{},top:0},ok=true,tab="Status",del=null;
+const valid=o=>o&&Array.isArray(o.q)&&Array.isArray(o.att)&&typeof o.xp==="number"&&o.log;
+try{const t=localStorage.getItem(KEY);if(t){const o=JSON.parse(t);if(valid(o))S=o;else ok=false}}catch(e){ok=false}
+const save=()=>{if(ok)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()-n);return d.toLocaleDateString("en-CA")};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function lvl(){let l=0,x=S.xp;while(x>=100+25*l){x-=100+25*l;l++}return{l,x,n:100+25*l}}
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],due=q=>!q.days||q.days.includes(new Date().getDay());
+const isDone=q=>q.daily?q.done===day():!!q.done;
+function restOn(d){const wd=new Date(d+"T12:00").getDay(),rep=S.q.filter(q=>q.daily&&new Date(q.id).toLocaleDateString("en-CA")<=d);return rep.length>0&&!rep.some(q=>!q.days||q.days.includes(wd))}
+function streak(){let n=S.log[day()]>0?1:0;for(let i=1;i<3650;i++){const d=day(i);if(S.log[d]>0)n++;else if(!restOn(d))break}return n}
+const bar=p=>`<div class="bar"><i style="width:${Math.min(100,p)}%"></i></div>`;
+function pop(t,b){pt.textContent=t;pb.textContent=b;document.getElementById("pop").hidden=false}
+pc.onclick=()=>document.getElementById("pop").hidden=true;
+function toggle(id){const q=S.q.find(x=>x.id===id),before=lvl().l,was=isDone(q);if(!due(q))return;
+ const when=was?q.at:day(),sign=was?-1:1;
+ const g=was&&q.got||{xp:q.xp,a:q.a};if(!was)q.got=g;
+ q.done=was?null:(q.daily?day():true);q.at=when;
+ S.xp=Math.max(0,S.xp+sign*g.xp);S.att[g.a]=Math.max(0,S.att[g.a]+sign*g.xp);S.log[when]=Math.max(0,(S.log[when]||0)+sign);S.xl=S.xl||{};S.xl[when]=Math.max(0,(S.xl[when]||0)+sign*g.xp);
+ const l=lvl().l;if(l>before&&l>S.top){S.top=l;pop("Level "+l,"Your quest work counted.")}
+ fx=was?null:id;save();draw();fx=null}
+let fx=null,rp=null,ed=null;
+function fill(){const q=S.q.find(x=>x.id===ed),f=document.getElementById("f");if(!q||!f)return;const e=f.elements;e.t.value=q.t;e.d.value=q.d;e.a.value=q.a;e.r.querySelectorAll("option").forEach(o=>o.defaultSelected=o.value===(!q.daily?"once":q.days?"weekly":"daily"));e.r.value=!q.daily?"once":q.days?"weekly":"daily";f.querySelectorAll("[name=w]").forEach(c=>c.checked=!!q.days&&q.days.includes(+c.value));f.querySelector("button.p").textContent="Save changes";f.insertAdjacentHTML("beforeend",'<p><button type="button" data-c>Cancel</button></p>')}
+const quest=q=>`<div class="q ${isDone(q)?"done":""} ${fx===q.id?"flash":""}"><button class="tick" ${due(q)?"":"disabled"} data-t="${q.id}" aria-label="${isDone(q)?"Undo":"Complete"} ${esc(q.t)}">${isDone(q)?"✓":""}</button><div><b>${esc(q.t)}</b><br><span class="mut">${q.d}, ${q.xp} XP, ${ATT[q.a]}, ${!q.daily?"one time":q.days?[1,2,3,4,5,6,0].filter(i=>q.days.includes(i)).map(i=>WD[i]).join(" "):"daily"}</span></div>${tab==="Quests"?`<button data-e="${q.id}" aria-label="Edit ${esc(q.t)}">✎</button><button data-x="${q.id}">${del===q.id?"Sure?":"✕"}</button>`:""}</div>`;
+function radar(){const m=Math.max(100,...S.att),pt_=(i,r)=>{const a=i*Math.PI/3-Math.PI/2;return[150+r*Math.cos(a),130+r*Math.sin(a)]},poly=f=>ATT.map((_,i)=>pt_(i,f(i)).join()).join(" ");
+ const val=i=>8+82*S.att[i]/m,now=poly(val),from=rp||poly(()=>0);rp=now;const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ const move=calm?"":`<animate attributeName="points" from="${from}" to="${now}" dur=".9s" fill="freeze"/>`;
+ return`<svg viewBox="-20 0 340 260" role="img" aria-label="Attribute chart">${[18,36,54,72,90].map(r=>`<polygon points="${poly(()=>r)}" fill="none" stroke="${r===90?"#777":"#2c2c2c"}"/>`).join("")}${ATT.map((_,i)=>{const[x,y]=pt_(i,90);return`<line x1="150" y1="130" x2="${x}" y2="${y}" stroke="#2c2c2c"/>`}).join("")}<g class="scan"><path d="M150 130L150 40L195 52Z" fill="rgba(255,255,255,.07)"/><line x1="150" y1="130" x2="150" y2="40" stroke="#e5213b"/><animateTransform attributeName="transform" type="rotate" from="0 150 130" to="360 150 130" dur="6s" repeatCount="indefinite"/></g><polygon points="${now}" fill="rgba(255,255,255,.2)" stroke="#fff" stroke-width="2">${move}</polygon>${ATT.map((n,i)=>{const[x,y]=pt_(i,val(i)),[tx,ty]=pt_(i,114);return`<rect x="${x-3}" y="${y-3}" width="6" height="6" fill="#fff"/><text x="${tx}" y="${ty+4}" fill="#ccc" font-size="11" text-anchor="middle">${n}</text>`}).join("")}</svg>`}
+const FIELDS={"Identity":["Nickname","Occupation","Location"],"Personality":["Personality","Strengths","Weaknesses"],"Hobbies and interests":["Hobbies","Interests","Personal skills"],"Goals":["Current goal","Long-term goal"],"Social":["Relationship","Close relationships","Social circle","Reputation"],"Story of you":["Biography","Notes"]};
+const pic=()=>typeof S.img==="string"&&S.img.startsWith("data:image/")?S.img:"";
+const avatar=c=>pic()?`<img class="av ${c}" src="${esc(pic())}" alt="Profile picture">`:`<span class="av ${c}">${esc(S.name.charAt(0).toUpperCase())}</span>`;
+const view={
+Status(){const v=lvl(),d=S.q.filter(q=>q.daily&&due(q)),n=d.filter(isDone).length,open=S.q.filter(q=>due(q)&&!isDone(q)).slice(0,5),rank=RANK.filter(r=>v.l>=r[0]).pop()[1];
+ return`<div class="win"><div class="row">${avatar("")}<div style="flex:1"><h3>${esc(S.name)}</h3><span class="mut">Rank ${rank}, ${streak()} day streak</span></div><div style="text-align:right"><div class="big">${v.l}</div><span class="mut">level</span></div></div>${bar(v.x/v.n*100)}<div class="row mut"><span>${v.x} / ${v.n} XP</span><span>${v.n-v.x} XP to level ${v.l+1}</span></div><p style="margin:16px 0 0;font:600 18px var(--d)">${line()}</p></div>
+ <div class="win"><div class="row"><h3>Today's quests</h3><span>${n} / ${d.length} repeating</span></div>${open.map(quest).join("")||`<p class="mut">${S.q.length?"All clear. Rest is part of the game.":"No quests yet. Add your first one."}</p>`}<p><button class="p" data-go="Quests">Add or manage quests</button></p></div>`},
+Quests(){return`<h2>Quests</h2><form class="win" id="f"><input name="t" placeholder="What will you do?" aria-label="Quest name" required maxlength="80"><select name="d" aria-label="Difficulty">${Object.keys(DIF).map(k=>`<option value="${k}" ${k==="Normal"?"selected":""}>${k}, ${DIF[k]} XP</option>`).join("")}</select><select name="a" aria-label="Attribute">${ATT.map((a,i)=>`<option value="${i}">${a}</option>`).join("")}</select><select name="r" aria-label="Repeat"><option value="daily">Every day</option><option value="weekly">Weekly, on chosen days</option><option value="once">One time</option></select><div class="days">${[1,2,3,4,5,6,0].map(i=>`<label><input type="checkbox" name="w" value="${i}"><span>${WD[i].slice(0,2)}</span></label>`).join("")}</div><button class="p">Add quest</button></form>${S.q.filter(q=>q.daily||!q.done||q.at===day()).map(quest).join("")}`},
+Stats(){const x=S.xl||{},keys=Object.keys(S.log).filter(k=>S.log[k]>0).sort();let best=0,run=0,prev=0;keys.forEach(k=>{const t=Date.parse(k);let ok_=prev>0;for(let m=prev+864e5;ok_&&m<t;m+=864e5)ok_=restOn(new Date(m).toISOString().slice(0,10));run=ok_?run+1:1;prev=t;best=Math.max(best,run)});
+ const total=keys.reduce((a,k)=>a+S.log[k],0),last=[...Array(14)].map((_,i)=>x[day(13-i)]||0),max=Math.max(1,...last),week=last.slice(7).reduce((a,b)=>a+b,0),old=last.slice(0,7).reduce((a,b)=>a+b,0),len=77+new Date().getDay();
+ return`<h2>Stats</h2><div class="tiles"><div><b>${total}</b><span class="mut">quests done</span></div><div><b>${keys.length}</b><span class="mut">active days</span></div><div><b>${streak()}</b><span class="mut">current streak</span></div><div><b>${best}</b><span class="mut">best streak</span></div></div>
+ <div class="win"><h3>Attribute radar</h3>${radar()}${ATT.map((a,i)=>`<div class="row"><span>${a}</span><span class="mut">${S.att[i]} XP</span></div>${bar(S.att[i]/Math.max(100,...S.att)*100)}`).join("")}</div>
+ <div class="win"><h3>Activity, last 12 weeks</h3><p></p><div class="heat" role="img" aria-label="${keys.length} active days">${[...Array(len+1)].map((_,i)=>{const k=day(len-i),n=S.log[k]||0;return`<i class="${n>3?"c":n>1?"b":n?"a":""}" title="${k}: ${n}"></i>`}).join("")}</div><p class="mut">Brighter squares mean more quests done.</p></div>
+ <div class="win"><h3>XP, last 14 days</h3><svg viewBox="0 0 320 130" role="img" aria-label="${week} XP in the last 7 days">${[15,57,100].map(y=>`<line x1="10" x2="310" y1="${y}" y2="${y}" stroke="#262626"/>`).join("")}<polyline points="${last.map((n,i)=>`${10+i*300/13},${100-n/max*85}`).join(" ")}" fill="none" stroke="#fff" stroke-width="2"/>${last.map((n,i)=>`<rect x="${7+i*300/13}" y="${97-n/max*85}" width="6" height="6" fill="#fff"><title>${day(13-i)}: ${n} XP</title></rect>`).join("")}<g fill="#8c8c8c" font-size="11"><text x="10" y="122">${day(13).slice(5)}</text><text x="310" y="122" text-anchor="end">Today</text><text x="10" y="11">Peak ${Math.max(0,...last)} XP</text></g></svg><p class="mut">Last 7 days: ${week} XP. The 7 days before: ${old} XP.</p></div>`},
+Story(){const c=S.story||[];return`<h2>Story</h2><p><button class="p" id="nc">New chapter</button></p>${c.length?"":'<p class="mut">This page is yours. Start with one line.</p>'}<div>${c.map((h,i)=>`<div class="win"><span class="mut">Chapter ${i+1}</span><input data-s="${+h.id}" data-k="t" value="${esc(h.t)}" placeholder="Title" aria-label="Chapter ${i+1} title"><textarea class="tale" data-s="${+h.id}" data-k="x" placeholder="Write here..." aria-label="Chapter ${i+1} text">${esc(h.x)}</textarea><button data-ds="${+h.id}">${sd===+h.id?"Tap again to delete":"Delete chapter"}</button></div>`).join("")}</div>`},
+Profile(){const p=S.p||{},v=lvl();return`<div class="pf">${avatar("xl")}<h2>${esc(S.name)}</h2><span class="pill">Level ${v.l}</span><span class="pill">Rank ${RANK.filter(r=>v.l>=r[0]).pop()[1]}</span><span class="pill">${streak()} day streak</span><br><label class="file">${pic()?"Change photo":"Add photo"}<input type="file" id="pic" accept="image/*"></label></div><br><div class="win sheet"><details open><summary>Your quote</summary><label>The one line on your Status page<textarea id="qt" maxlength="160">${line()}</textarea></label></details><details><summary>Name</summary><label>Character name<input id="nm" value="${esc(S.name)}" maxlength="24"></label></details>${Object.entries(FIELDS).map(([g,l])=>`<details><summary>${g}</summary>${l.map(k=>`<label>${k}${/Bio|Notes/.test(k)?`<textarea data-f="${k}">${esc(p[k]||"")}</textarea>`:`<input data-f="${k}" value="${esc(p[k]||"")}">`}</label>`).join("")}</details>`).join("")}</div><div class="win"><h3>Backup</h3><p class="mut">Copy this text somewhere safe. To restore, paste a saved copy here and tap Restore.</p><textarea id="bk" aria-label="Backup text">${esc(JSON.stringify(S))}</textarea><button id="rs">Restore</button></div>`}};
+function draw(){app.innerHTML=(ok?"":'<p class="win">Saved data could not be read, so nothing will be overwritten. Changes made now will not be saved.</p>')+view[tab]();
+ if(tab==="Quests"&&ed)fill();
+ nav.innerHTML=Object.keys(view).map(k=>`<button class="${k===tab?"on":""}" data-go="${k}">${k}</button>`).join("")}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.go){tab=d.go;del=null;ed=null;draw();scrollTo(0,0)}
+ else if(d.e){ed=+d.e;del=null;draw();scrollTo(0,0)}
+ else if("c" in d){ed=null;draw()}
+ else if(d.t)toggle(+d.t);
+ else if(d.x){if(del===+d.x){S.q=S.q.filter(q=>q.id!==del);del=null;save()}else del=+d.x;draw()}
+ else if(b.id==="nc"){S.story=S.story||[];const id=Date.now();S.story.push({id,t:"",x:""});sd=null;save();draw();const n=document.querySelector(`input[data-s="${id}"]`);n.scrollIntoView({block:"center"});n.focus()}
+ else if(d.ds){if(sd===+d.ds){S.story=S.story.filter(h=>h.id!==sd);sd=null;save()}else sd=+d.ds;draw()}
+ else if(b.id==="rs"){try{const o=JSON.parse(bk.value);if(!valid(o))throw 0;S=o;ok=true;save();draw();pop("Restored","Your backup is loaded.")}catch(_){pop("Not restored","That text is not a complete SHAD0W.X7 backup. Paste the whole copy.")}}});
+document.addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target),t=f.get("t").trim();if(!t)return;
+ const r=f.get("r"),days=f.getAll("w").map(Number);if(r==="weekly"&&!days.length){pop("Pick a day","Choose at least one day for a weekly quest.");return}
+ const old=S.q.find(x=>x.id===ed),data={t,d:f.get("d"),xp:DIF[f.get("d")],a:+f.get("a"),daily:r!=="once",days:r==="weekly"?days:null};
+ if(old){const was=isDone(old);if(was&&!old.got)old.got={xp:old.xp,a:old.a};Object.assign(old,data);old.done=was?(old.daily?old.at:true):null;ed=null}else S.q.push({id:Date.now(),...data,done:null});save();draw()});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.id==="pic"){const file=t.files[0];if(!file)return;const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const c=document.createElement("canvas"),s=Math.min(im.width,im.height);c.width=c.height=256;c.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,256,256);S.img=c.toDataURL("image/jpeg",.85);URL.revokeObjectURL(u);save();draw()};
+  im.onerror=()=>{URL.revokeObjectURL(u);pop("Photo not added","That file could not be read. Try a JPG or PNG.")};im.src=u;return}
+ if(t.id==="qt")S.quote=t.value.trim();else if(t.id==="nm")S.name=t.value.trim()||"Player";else if(t.dataset.f){S.p=S.p||{};S.p[t.dataset.f]=t.value}else return;
+ save();const bk_=document.getElementById("bk");if(bk_)bk_.value=JSON.stringify(S)});
+draw();
+let sd=null;
+document.addEventListener("input",e=>{const t=e.target;if(!t.dataset.s)return;const h=(S.story||[]).find(x=>x.id===+t.dataset.s);if(h){h[t.dataset.k]=t.value;save()}});
+let shown=day();
+function newDay(){if(day()===shown||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;shown=day();del=null;draw()}
+setInterval(newDay,15000);document.addEventListener("visibilitychange",newDay);
+</script>
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("SHAD0W.X7 offline setup could not be registered:", err);
+    });
+  });
+}
+</script>
+
+</body></html>
